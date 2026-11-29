@@ -31,19 +31,11 @@ yalnızca `src/` klasörünü aktarsa da modeli içerir. Paket güncellemesinden
 sonra uygulamayı yeniden deploy et; eski deployment'ı yalnızca yeniden
 çalıştırmak model dosyasını taşımaz.
 
-## Docker ile CPU çıkarımı
-
-```powershell
-docker build -t railway-safety:0.2.0 .
-docker run --rm --mount "type=bind,source=C:\images,target=/data" railway-safety:0.2.0 /data/track.jpg --output /data/result.json --save-image /data/result.jpg
-```
-
-Bu Dockerfile bağımsız CPU istemcisi içindir. NovaVision SDK'sı ve platform
-servisleri bu imajın parçası değildir. Platform executor'ı hedef NovaVision
-runtime imajında çalıştırılır. Dockerfile CPU PyTorch kurar; GPU dağıtımı hedef
-NovaVision CUDA imajıyla doğrulanmalıdır.
-
 ## NovaVision uygulaması
+
+RailwaySafety executor'ı, PyTorch ve Ultralytics içeren hedef NovaVision
+çalışma imajında çalıştırılır. NovaVision SDK'sı platformdan sağlanır.
+GPU dağıtımı hedef NovaVision CUDA imajıyla ayrıca doğrulanmalıdır.
 
 Özel paket akışı:
 
@@ -96,7 +88,6 @@ kararı ve kaynaklar: [model/veri raporu](docs/BENCHMARK.md).
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m pip wheel . --no-deps --wheel-dir dist
-python apps/package_release.py
 ```
 
 Wheel `novavision.package` ad alanını korur ve mevcut `best.pt` dosyasını
@@ -104,8 +95,7 @@ içerir. Mevcut `src/assets/best.pt` Git takibindedir; diğer eğitim ağırlık
 veri setleri ve çalışma çıktıları depoya eklenmez. `sdk` adlı genel PyPI paketi
 gereksinimlerden çıkarılmıştır; gerçek `sdks.novavision` platformdan sağlanır.
 
-[Doğrulama kaydı](docs/VERIFICATION.md) ve [dokuz iş kartı](docs/cards/README.md).
-Kartlar yerel Markdown dosyalarıdır; harici panoda oluşturulmuş sayılmazlar.
+[Doğrulama kaydı](docs/VERIFICATION.md) tamamlanan kontrolleri ve sınırlarını açıklar.
 Üretim kullanımı için saha testi ve AlfaSuite dağıtım kontrolü gereklidir.
 
 ## 0.2.1: Flow editöründe görüntü girişi
