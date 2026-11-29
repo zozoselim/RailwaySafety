@@ -1,6 +1,6 @@
 # RailwaySafety — NovaVision paketi
 
-Mevcut eğitilmiş YOLO11n `assets/best.pt` modelini kullanarak ray görüntülerinde
+Mevcut eğitilmiş YOLO11n `src/assets/best.pt` modelini kullanarak ray görüntülerinde
 kusur tespiti yapar. Veri seti eğitimde kullanılır; uygulama çalışırken kod
 görüntüyü `best.pt` modeline verir. Her çalıştırmada yeniden eğitim gerekmez.
 
@@ -23,8 +23,13 @@ isteğe bağlıdır. Çıkış piksel koordinatlı kutular ve sınıf/güven bil
 içeren JSON'dur. PNG/JPEG gibi tek görüntü dosyası kabul edilir. Video/kamera
 işleme NovaVision Video Feed ile kare başına yapılır.
 
-Model yolu varsayılan `assets/best.pt`; farklı ağırlık için
+Model yolu varsayılan `src/assets/best.pt`; farklı ağırlık için
 `RAILWAY_SAFETY_MODEL_PATH` ortam değişkenini kullan. Bulunamazsa hata verir.
+
+0.2.3 sürümünde ağırlık `src/` içine taşınmıştır. NovaVision component'i
+yalnızca `src/` klasörünü aktarsa da modeli içerir. Paket güncellemesinden
+sonra uygulamayı yeniden deploy et; eski deployment'ı yalnızca yeniden
+çalıştırmak model dosyasını taşımaz.
 
 ## Docker ile CPU çıkarımı
 
@@ -95,7 +100,7 @@ python apps/package_release.py
 ```
 
 Wheel `novavision.package` ad alanını korur ve mevcut `best.pt` dosyasını
-içerir. Mevcut `assets/best.pt` Git takibindedir; diğer eğitim ağırlıkları,
+içerir. Mevcut `src/assets/best.pt` Git takibindedir; diğer eğitim ağırlıkları,
 veri setleri ve çalışma çıktıları depoya eklenmez. `sdk` adlı genel PyPI paketi
 gereksinimlerden çıkarılmıştır; gerçek `sdks.novavision` platformdan sağlanır.
 

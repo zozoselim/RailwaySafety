@@ -8,7 +8,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("data", type=Path, help="YOLO data.yaml")
-    parser.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[1] / "assets/best.pt")
+    parser.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[1] / "src/assets/best.pt")
     parser.add_argument("--split", choices=["val", "test"], default="test")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--output", type=Path, default=Path("outputs/validation.json"))

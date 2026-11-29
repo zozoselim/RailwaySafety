@@ -9,8 +9,8 @@ __pycache__/
 .env.*
 
 # Model weights
-assets/*.pt
-!assets/best.pt
+src/assets/*.pt
+!src/assets/best.pt
 
 # Training outputs
 runs/

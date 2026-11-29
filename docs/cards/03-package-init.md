@@ -2,7 +2,7 @@
 
 Durum: Tamamlandı (yerel paket)
 
-Kanıt / çıktı: setup.py, pyproject.toml, MANIFEST.in, assets/model-card.json
+Kanıt / çıktı: setup.py, pyproject.toml, MANIFEST.in, src/assets/model-card.json
 
 ## Kabul maddeleri
 

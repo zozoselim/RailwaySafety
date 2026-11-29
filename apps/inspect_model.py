@@ -7,7 +7,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("model", type=Path, nargs="?", default=Path(__file__).resolve().parents[1] / "assets/best.pt")
+    parser.add_argument("model", type=Path, nargs="?", default=Path(__file__).resolve().parents[1] / "src/assets/best.pt")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.model.is_file():

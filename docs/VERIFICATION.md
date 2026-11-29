@@ -83,3 +83,30 @@ executor'ının bulunduğu kontrol edildi. 13 birim testi ve gerçek PyTorch/SDK
 ile örnek fotoğraf üzerinde native Base64/bytes/tekli liste testi geçti.
 Canlı uygulamanın PyTorch imajı ve RailwaySafety executor'ıyla tekrar kaydı
 ve deploy işlemi henüz doğrulanmadı. WebSocket bağlantı hataları da gözlendi.
+
+## 30 Kasım 2026 — 0.2.3 kaynak deployment'ında model
+
+Hata güncel PyTorch deployment'ında yeniden gözlendi: component içinde yalnızca
+src vardı, kökteki assets/best.pt yoktu. Model, metadata ve assets modülü
+src/assets altına taşındı. Setup, manifest, yardımcı komutlar, not defteri,
+release arşivi ve varsayılan model yolu yeni yerleşime uyarlandı.
+
+- 14 birim testi geçti; yeni regresyon testi yalnızca src kopyalanan
+  component'te modelin varlığını ve hash eşitliğini kontrol ediyor.
+- Wheel, mevcut build klasöründen bağımsız temiz bir staging dizininden
+  oluşturuldu. Tek bir best.pt içeriyor ve executor __init__.py içermiyor.
+- tests/deployment_smoke.py, geçici src-only component ve geçici wheel
+  kurulumunda gerçek ağırlıkla aynı fotoğrafı işledi: rail_crack,
+  confidence 0.584201; iki sonuç aynıydı. Import yollarının gerçekten
+  geçici deployment/kurulumdan geldiği ayrıca doğrulandı.
+- tests/sdk_smoke.py yeni model yoluyla gerçek SDK üzerinde native
+  Base64/bytes/tekli liste girişlerini ve her iki çıkışı doğruladı.
+- Erişilebilen mevcut PyTorch konteynerine önce eski sürümün beklediği
+  assets/best.pt sağlandı. O konteynerde de gerçek fotoğraf/SDK testi geçti.
+  Servisler yeniden başlatılmadı. Bu elle kopyalama kalıcı çözüm değildir;
+  0.2.3 ile ağırlık src içinde dağıtılır.
+
+RAILWAY_SAFETY_MODEL_PATH desteği korunmuştur. Model indirilmez, eksik dosya
+açık hata üretir. Canlı AlfaSuite Flow sonucu bu testlerle doğrulanmış sayılmaz.
+Paket 0.2.3'e güncellenip uygulama yeniden deploy edilmelidir; yeni beklenen
+yol /opt/project/components/RailwaySafety/src/assets/best.pt olacaktır.

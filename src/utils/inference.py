@@ -14,9 +14,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_IMAGE_BYTES = 25 * 1024 * 1024
 MAX_IMAGE_PIXELS = 25_000_000
-_package_assets = Path(__file__).resolve().parents[1] / "assets"
-MODEL_PATH = (_package_assets if _package_assets.is_dir() else
-              Path(__file__).resolve().parents[2] / "assets") / "best.pt"
+# Keep weights inside src so component deployments and installed wheels agree.
+MODEL_PATH = Path(__file__).resolve().parents[1] / "assets" / "best.pt"
 _model = None
 _model_path = None
 _lock = RLock()
@@ -29,7 +28,10 @@ def get_model():
     with _lock:
         if _model is None or _model_path != path:
             if not path.is_file():
-                raise FileNotFoundError(f"Model not found: {path}")
+                raise FileNotFoundError(
+                    f"Model not found: {path}. Deploy src/assets/best.pt with the "
+                    "component or set RAILWAY_SAFETY_MODEL_PATH to an existing file."
+                )
             from ultralytics import YOLO
 
             model = YOLO(str(path))

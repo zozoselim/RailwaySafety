@@ -1,4 +1,4 @@
-"""Optional fine-tuning; writes a new run and leaves assets/best.pt intact."""
+"""Optional fine-tuning; writes a new run and leaves src/assets/best.pt intact."""
 import argparse
 from pathlib import Path
 
@@ -6,7 +6,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("data", type=Path)
-    parser.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[1] / "assets/best.pt")
+    parser.add_argument("--model", type=Path, default=Path(__file__).resolve().parents[1] / "src/assets/best.pt")
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--device", default="cpu")

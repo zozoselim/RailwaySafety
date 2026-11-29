@@ -35,13 +35,20 @@ RailwaySafety, PyTorch ve Ultralytics içeren çalışma imajına atanmalıdır.
 Bu ortam mevcut haliyle çıkarım yapamaz. Paket kaydını uygun PyTorch imajı
 ve `RailwaySafety` executor'ıyla yenile; uygulamayı tekrar deploy et.
 
-Kaynakların platforma aktarılmasında yalnızca `src/` kopyalanıyorsa ağırlık
-ayrıca çalışma ortamına sağlanmalıdır. Varsayılan component yolu:
-`/opt/project/components/RailwaySafety/assets/best.pt`.
+0.2.3 sürümünde model `src/assets/best.pt` içinde dağıtılır; platform yalnızca
+`src/` kopyaladığında da ağırlık aktarılır. Varsayılan component yolu:
+`/opt/project/components/RailwaySafety/src/assets/best.pt`.
 Alternatif olarak erişilebilir model dosyasının mutlak yolunu
 `RAILWAY_SAFETY_MODEL_PATH` ile belirt. Suite Models'e yüklenmiş bir model
 bu özel executor tarafından otomatik indirilmez; hazır YOLO Inference
 model seçicisi ayrı bir entegrasyondur.
+
+Eski `.../RailwaySafety/assets/best.pt` hatasını alan deployment için develop
+dalındaki 0.2.3 paketini güncelle ve uygulamayı yeniden deploy et. Yalnızca
+Flow'u tekrar çalıştırmak konteynerdeki eski kaynak dosyalarını yenilemez.
+Yeni component içinde `src/assets/best.pt` dosyası bulunmalıdır. Ortamda
+`RAILWAY_SAFETY_MODEL_PATH` varsa eski, artık bulunmayan yolu göstermediğini
+kontrol et; bu değişken varsayılan model yolundan önce gelir.
 
 Dosyalar: `src/models/PackageModel.py`, `src/executors/RailwaySafety.py`,
 `src/utils/response.py`. Executor adı `RailwaySafety`, paket türü `component`.
