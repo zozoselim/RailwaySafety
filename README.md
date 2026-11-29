@@ -14,6 +14,7 @@ Bu depo AlfaSuite/NovaVision içindeki RailwaySafety paketini dağıtır.
 Görüntü Storage'dan Image Load veya kamera/video için Video Feed ile alınır.
 `apps/` klasöründeki yerel istemci, eğitim ve inceleme araçları geliştiricinin
 bilgisayarında korunur; GitHub'a ve paket kurulumuna dahil edilmez.
+`tests/` geliştirme testleri de aynı şekilde yalnızca yerelde tutulur.
 
 Model yolu varsayılan `src/assets/best.pt`; farklı ağırlık için
 `RAILWAY_SAFETY_MODEL_PATH` ortam değişkenini kullan. Bulunamazsa hata verir.
@@ -65,8 +66,6 @@ kararı ve kaynaklar: [model/veri raporu](docs/BENCHMARK.md).
 ## Geliştirici kontrolü ve teslim
 
 ```powershell
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
 python -m pip wheel . --no-deps --wheel-dir dist
 ```
 
@@ -76,9 +75,10 @@ veri setleri ve çalışma çıktıları depoya eklenmez. `sdk` adlı genel PyPI
 gereksinimlerden çıkarılmıştır; gerçek `sdks.novavision` platformdan sağlanır.
 
 [Doğrulama kaydı](docs/VERIFICATION.md) tamamlanan kontrolleri ve sınırlarını açıklar.
-`tests/` geliştirme kontrollerini içerir; Flow çalışırken yürütülmez.
-Yerel `apps/` araçları olmayan bir klonda veri denetimi aracı testi atlanır;
-model ve deployment testleri korunur.
+`tests/` geliştirme kontrolleri yalnızca geliştiricinin bilgisayarında korunur;
+GitHub'dan klonlanan depoda bulunmaz ve Flow çalışırken yürütülmez.
+Yerel test dosyaları bulunan geliştirme ortamında `requirements-dev.txt`
+bağımlılıkları kurularak `python -m pytest -q` ile çalıştırılabilir.
 Üretim kullanımı için saha testi ve AlfaSuite dağıtım kontrolü gereklidir.
 
 ## 0.2.1: Flow editöründe görüntü girişi

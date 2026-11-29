@@ -26,3 +26,4 @@ outputs/
 
 # Local development tools; not part of the AlfaSuite package repository
 /apps/
+/tests/
