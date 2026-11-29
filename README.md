@@ -8,20 +8,12 @@ Sınıflar modelin kendisinden okunur: `rail_crack`, `fastener_defect`,
 `broken_sleeper`, `obstacle`. `fastener_defect` fiziksel gevşeklik ölçümü
 değildir. Tespit çıkmaması hattın güvenli olduğu anlamına gelmez.
 
-## Yerel istemci
+## Kullanım kapsamı
 
-Python 3.10+ ve çalışan PyTorch ortamında, proje kökünden:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python apps/client.py path/to/image.jpg --device cpu --output outputs/result.json --save-image outputs/result.jpg
-```
-
-GPU ortamında `--device 0` kullanılabilir. `--conf`, `--iou`, `--imgsz`
-isteğe bağlıdır. Çıkış piksel koordinatlı kutular ve sınıf/güven bilgileri
-içeren JSON'dur. PNG/JPEG gibi tek görüntü dosyası kabul edilir. Video/kamera
-işleme NovaVision Video Feed ile kare başına yapılır.
+Bu depo AlfaSuite/NovaVision içindeki RailwaySafety paketini dağıtır.
+Görüntü Storage'dan Image Load veya kamera/video için Video Feed ile alınır.
+`apps/` klasöründeki yerel istemci, eğitim ve inceleme araçları geliştiricinin
+bilgisayarında korunur; GitHub'a ve paket kurulumuna dahil edilmez.
 
 Model yolu varsayılan `src/assets/best.pt`; farklı ağırlık için
 `RAILWAY_SAFETY_MODEL_PATH` ortam değişkenini kullan. Bulunamazsa hata verir.
@@ -52,29 +44,17 @@ düğümünde seçilebilir. Ayrıntılar: [NovaVision rehberi](docs/NOVAVISION.m
 
 Özel pakette zorunlu `inputImage` girişi Image Load / Video Feed görüntüsünü
 alır (SDK medya/Redis taşıması dahil). Tek Image veya tek elemanlı Image listesi
-kabul edilir; çoklu görüntü listesi reddedilir. Base64 dosya metniyle yerel
-test `apps/client.py` üzerinden yapılır. Çıkışlar: `outputDetections` native
+kabul edilir; çoklu görüntü listesi reddedilir. Çıkışlar: `outputDetections` native
 SDK Detection listesi, `detections` ayrıntılı JSON metni. Ayarlar confidence,
-iou_threshold, device, image_size. SDK ortamında şema: `python apps/export.py`.
+iou_threshold, device, image_size. Şema SDK ortamında
+`src.models.PackageModel.PackageModel` sınıfından üretilir.
 
 ## Eğitim ve doğrulama
 
-```powershell
-python apps/audit_dataset.py path/to/data.yaml
-python apps/inspect_model.py --output outputs/model.json
-python apps/validate_model.py path/to/data.yaml --split test --device cpu
-```
-
-İyileştirilmiş veri hazır olduğunda isteğe bağlı fine-tuning:
-
-```powershell
-python apps/train.py path/to/data.yaml --epochs 50 --device 0
-```
-
-[Colab/yerel eğitim not defteri](notebooks/train_railway.ipynb) aynı süreci
-gösterir. Yeni ağırlık `runs/railway_training/finetune*/weights/best.pt` altında
-oluşur; mevcut ağırlığı otomatik değiştirmez. İncelenmiş validation ve bağımsız
-test sonuçlarına göre yeni modeli seç.
+[Colab/yerel eğitim not defteri](notebooks/train_railway.ipynb) geliştirme
+kaydı olarak korunur. Not defterinin veri denetimi hücresi, yalnızca yerelde
+tutulan `apps/audit_dataset.py` aracını gerektirir. Yeni bir klonda bu araç
+bulunmaz; not defteri AlfaSuite paketinin çalışması için gerekli değildir.
 
 Mevcut validation metadata mAP50=0.80598, mAP50-95=0.42355; yeniden ölçüm
 değildir. Bu çalışmada 184 test görüntüsünde yeniden ölçülen mAP50=0.83509,
@@ -96,14 +76,17 @@ veri setleri ve çalışma çıktıları depoya eklenmez. `sdk` adlı genel PyPI
 gereksinimlerden çıkarılmıştır; gerçek `sdks.novavision` platformdan sağlanır.
 
 [Doğrulama kaydı](docs/VERIFICATION.md) tamamlanan kontrolleri ve sınırlarını açıklar.
+`tests/` geliştirme kontrollerini içerir; Flow çalışırken yürütülmez.
+Yerel `apps/` araçları olmayan bir klonda veri denetimi aracı testi atlanır;
+model ve deployment testleri korunur.
 Üretim kullanımı için saha testi ve AlfaSuite dağıtım kontrolü gereklidir.
 
 ## 0.2.1: Flow editöründe görüntü girişi
 
 `RailwayInputs.inputImage`, platformun çizim paketleriyle aynı doğrudan,
 zorunlu şema referansını kullanır. Önceki iki isteğe bağlı giriş kaldırıldı.
-Paketin 0.2.1 sürümünü yükledikten sonra SDK ortamında `python apps/export.py`
-ile şemayı yeniden üret; platformdaki paket tanımını yenile ve eski Railway
+Güncel paketi yükledikten sonra SDK ortamında PackageModel sınıfından
+şemayı yeniden üret; platformdaki paket tanımını yenile ve eski Railway
 Safety düğümünü kaldırıp yeniden ekle. `inputImage` girişini bağla:
 
 ```text

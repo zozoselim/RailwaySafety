@@ -61,9 +61,10 @@ Birden fazla görüntü içeren liste açık hata üretir. Gerçek SDK'nın
 Kare BGR'den RGB'ye çevrilerek aynı modele verilir. Bozuk veya çözülemeyen
 görüntü hata üretir.
 
-Yerel dosya/Base64 çıkarımı platform girişinden ayrıdır: `apps/client.py`
-ve `src.utils.inference.detect` üzerinden çalışır. Paket şemasında yalnızca
-native `inputImage` vardır.
+Paket şemasında yalnızca native `inputImage` vardır. Bu depo AlfaSuite içinde
+kullanılan paketi dağıtır; `apps/` yardımcı araçları yalnızca geliştiricinin
+bilgisayarında tutulur. Yerel Base64 çıkarım fonksiyonu
+`src.utils.inference.detect` içinde bulunur.
 
 | Ayar | Varsayılan | Anlamı |
 | --- | --- | --- |
@@ -88,11 +89,9 @@ genel PyPI bağımlılığı kaldırıldı; bunun `sdks.novavision` sağladığ�
 kanıt yoktu. SDK olmayan ortamda yerel istemci ve veri denetimi çalışır;
 executor ve şema dışa aktarma SDK ister.
 
-SDK ortamında proje kökünden:
-
-```powershell
-python apps/export.py
-```
+Paket şeması SDK ortamında `src.models.PackageModel.PackageModel` sınıfının
+`model_json_schema()` (Pydantic 2) veya `schema()` (Pydantic 1) metoduyla
+üretilir. Yerel şema üretme yardımcısı `apps/` ile birlikte dağıtılmaz.
 
 Bilgisayardaki `diginova-pytorch:latest` imajında bulunan gerçek SDK ile
 şema üretimi ve executor round-trip testi yapıldı. Test Base64 dosya ve

@@ -1,6 +1,10 @@
 from pathlib import Path
 
-from apps.audit_dataset import audit
+import pytest
+
+audit = pytest.importorskip(
+    "apps.audit_dataset", reason="Dataset audit tool is kept locally, outside the repository"
+).audit
 
 
 def test_cross_split_duplicates_and_invalid_boxes(tmp_path):

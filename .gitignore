@@ -23,3 +23,6 @@ dist/
 *.egg-info/
 outputs/
 .ruff_cache/
+
+# Local development tools; not part of the AlfaSuite package repository
+/apps/
