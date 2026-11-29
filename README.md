@@ -15,6 +15,8 @@ Görüntü Storage'dan Image Load veya kamera/video için Video Feed ile alını
 `apps/` klasöründeki yerel istemci, eğitim ve inceleme araçları geliştiricinin
 bilgisayarında korunur; GitHub'a ve paket kurulumuna dahil edilmez.
 `tests/` geliştirme testleri de aynı şekilde yalnızca yerelde tutulur.
+`docs/` ayrıntılı inceleme ve test kayıtları raporda kullanılmak üzere
+geliştiricinin bilgisayarında korunur; depoda dağıtılmaz.
 
 Model yolu varsayılan `src/assets/best.pt`; farklı ağırlık için
 `RAILWAY_SAFETY_MODEL_PATH` ortam değişkenini kullan. Bulunamazsa hata verir.
@@ -41,7 +43,7 @@ Draw Bounding Box ──> Draw Label ──> Video View
 
 `outputDetections` ayrıca Draw Label tespit girişine bağlanır.
 Alternatif olarak Models'e yüklenmiş aynı `best.pt`, hazır `YOLO Inference`
-düğümünde seçilebilir. Ayrıntılar: [NovaVision rehberi](docs/NOVAVISION.md).
+düğümünde seçilebilir.
 
 Özel pakette zorunlu `inputImage` girişi Image Load / Video Feed görüntüsünü
 alır (SDK medya/Redis taşıması dahil). Tek Image veya tek elemanlı Image listesi
@@ -60,8 +62,8 @@ bulunmaz; not defteri AlfaSuite paketinin çalışması için gerekli değildir.
 Mevcut validation metadata mAP50=0.80598, mAP50-95=0.42355; yeniden ölçüm
 değildir. Bu çalışmada 184 test görüntüsünde yeniden ölçülen mAP50=0.83509,
 mAP50-95=0.43335. Çatlak recall=0.54545; saha kullanımı için iyileştirilmelidir.
-Eğitimde yalnızca 26 kırık travers nesnesi vardır. Yeniden eğitim
-kararı ve kaynaklar: [model/veri raporu](docs/BENCHMARK.md).
+Eğitimde yalnızca 26 kırık travers nesnesi vardır. Veri kaynakları, ayrıntılı
+değerlendirme ve yeniden eğitim gerekçeleri ayrı proje raporunda ele alınır.
 
 ## Geliştirici kontrolü ve teslim
 
@@ -74,7 +76,6 @@ içerir. Mevcut `src/assets/best.pt` Git takibindedir; diğer eğitim ağırlık
 veri setleri ve çalışma çıktıları depoya eklenmez. `sdk` adlı genel PyPI paketi
 gereksinimlerden çıkarılmıştır; gerçek `sdks.novavision` platformdan sağlanır.
 
-[Doğrulama kaydı](docs/VERIFICATION.md) tamamlanan kontrolleri ve sınırlarını açıklar.
 `tests/` geliştirme kontrolleri yalnızca geliştiricinin bilgisayarında korunur;
 GitHub'dan klonlanan depoda bulunmaz ve Flow çalışırken yürütülmez.
 Yerel test dosyaları bulunan geliştirme ortamında `requirements-dev.txt`
