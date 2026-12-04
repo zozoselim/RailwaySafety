@@ -9,7 +9,8 @@ __pycache__/
 .env.*
 
 # Model weights
-assets/*.pt
+src/assets/*.pt
+!src/assets/best.pt
 
 # Training outputs
 runs/
@@ -17,3 +18,13 @@ runs/
 
 # Generated files
 data.json
+build/
+dist/
+*.egg-info/
+outputs/
+.ruff_cache/
+
+# Local development tools; not part of the AlfaSuite package repository
+/apps/
+/tests/
+/docs/
